@@ -7,7 +7,7 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatDistanceToNow } from 'date-fns';
-import { el, enUS } from 'date-fns/locale';
+import { el, enUS, zhCN } from 'date-fns/locale';
 import type { Locale } from 'date-fns';
 import { History } from 'lucide-react';
 import { Modal } from '../ui/Modal';
@@ -31,7 +31,7 @@ const OPERATION_CLASSES: Record<string, string> = {
 };
 
 function pickLocale(lng: string): Locale {
-  return lng.startsWith('el') ? el : enUS;
+  return lng.startsWith('el') ? el : lng.startsWith('zh') ? zhCN : enUS;
 }
 
 export const CatalogAuditHistoryModal: React.FC<

@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -14,18 +15,23 @@ const libPkgPath = new URL(`./node_modules/${excludedLib}/package.json`, import.
 // Subpath-only packages (e.g. "@tiptap/pm" exposes only "./state" & co)
 // cannot be include entries — vite fails to resolve their root. They are
 // still covered: their subpaths bundle inside the depending chunks.
-const hasRootEntry = (name: string) => {
-  try {
-    const p = JSON.parse(
-      readFileSync(new URL(`./node_modules/${name}/package.json`, import.meta.url), 'utf8'),
-    )
-    return !p.exports || '.' in p.exports || Boolean(p.main || p.module)
-  } catch {
-    return false
-  }
-}
+// Resolve each dep from pnpm's hoisted store (`node_modules/.pnpm/node_modules`
+// holds every transitive dep of the workspace) — a dep that can't be
+// resolved at all cannot be pre-bundled and is skipped. Resolve the bare
+// name (not `name/package.json`) because some exports maps (e.g.
+// @tiptap/react) don't expose the package.json subpath.
+const pnpmHoistRequire = createRequire(
+  new URL('./node_modules/.pnpm/node_modules/index.js', import.meta.url),
+)
 const libDeps = existsSync(libPkgPath)
-  ? Object.keys(JSON.parse(readFileSync(libPkgPath, 'utf8')).dependencies ?? {}).filter(hasRootEntry)
+  ? Object.keys(JSON.parse(readFileSync(libPkgPath, 'utf8')).dependencies ?? {}).filter((name) => {
+      try {
+        pnpmHoistRequire.resolve(name)
+        return true
+      } catch {
+        return false
+      }
+    })
   : []
 
 // Dev-only CSP. The production policy — identical to the API's
@@ -63,7 +69,10 @@ export default defineConfig({
     include: [
       ...libDeps,
       'use-sync-external-store',
+      'use-sync-external-store/shim',
       'use-sync-external-store/shim/with-selector',
+      '@tiptap/react',
+      'tiptap-markdown',
       'zustand/vanilla',
       'zustand/traditional',
       'zustand/shallow',

@@ -162,7 +162,12 @@ rm -f backend/celerybeat.pid
 rm -f logging/celery.log logging/celery.*.log
 
 # Snapshot the LAN IP for the success banner (best-effort, non-fatal).
-LAN_IP=$(hostname -I 2>/dev/null | awk '{print $1}')
+# `hostname -I` is Linux-only; under `set -o pipefail` its failure would kill
+# the script on macOS, so fall back to ipconfig/getifaddr there.
+LAN_IP=$(hostname -I 2>/dev/null | awk '{print $1}' || true)
+if [ -z "$LAN_IP" ]; then
+  LAN_IP=$(ipconfig getifaddr en0 2>/dev/null || true)
+fi
 [ -z "$LAN_IP" ] && LAN_IP="localhost"
 
 echo -e "${DC_GREEN}================================${DC_NC}"

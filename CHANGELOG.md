@@ -11,6 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (i18n — Simplified Chinese, 2026-11-19)
+- **Simplified Chinese (zh) is now a first-class UI language.** The full
+  translation catalog (2,323 keys) ships as `frontend/src/locales/zh/common.json`;
+  中文 appears in the user-menu language picker, browser-language detection picks
+  it up automatically, and date formatting falls back to `date-fns` `zhCN`
+  instead of `enUS` for the notification bell, catalog, instance, and
+  notification-management views.
+
 ## [v0.9.0] - 2026-11-06
 
 ### Fixed (AI — local providers work without DEBUG, 2026-11-07)

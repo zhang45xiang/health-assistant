@@ -22,7 +22,7 @@
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatDistanceToNow } from 'date-fns';
-import { el, enUS } from 'date-fns/locale';
+import { el, enUS, zhCN } from 'date-fns/locale';
 import type { Locale } from 'date-fns';
 import { Edit3, GitBranch, History as HistoryIcon, ExternalLink, AlertTriangle, Database, Search, X } from 'lucide-react';
 import { ScopeBadge } from '../ScopeBadge';
@@ -116,7 +116,7 @@ export const CatalogItemInfo: React.FC<CatalogItemInfoProps> = ({
 }) => {
   const { t, i18n } = useTranslation();
   const currentUserId = useAuthStore((s) => s.user?.id ?? null);
-  const locale: Locale = i18n.language.startsWith('el') ? el : enUS;
+  const locale: Locale = i18n.language.startsWith('el') ? el : i18n.language.startsWith('zh') ? zhCN : enUS;
   const labelForDescriptor = useDescriptorLabel();
   const { sections, unknowns } = useFieldDescriptors(catalogType, item);
 

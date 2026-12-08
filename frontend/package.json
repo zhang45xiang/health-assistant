@@ -18,6 +18,7 @@
   "dependencies": {
     "@neuronection/assistant-ui": "^0.81.0",
     "@tailwindcss/typography": "^0.5.20",
+    "@tiptap/react": "3.32.2",
     "@types/d3-force": "^3.0.10",
     "@types/dagre": "^0.7.54",
     "@types/react-grid-layout": "^2.1.0",
@@ -51,6 +52,8 @@
     "recharts": "^3.10.1",
     "remark-gfm": "^4.0.1",
     "simple-icons": "^16.31.0",
+    "tiptap-markdown": "0.9.0",
+    "use-sync-external-store": "1.6.0",
     "zustand": "^5.0.15"
   },
   "devDependencies": {

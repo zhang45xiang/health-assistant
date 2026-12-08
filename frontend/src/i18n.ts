@@ -4,6 +4,7 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 
 // Import translation files
 import commonEn from './locales/en/common.json';
+import commonZh from './locales/zh/common.json';
 import commonEl from './locales/el/common.json';
 
 i18n
@@ -12,6 +13,7 @@ i18n
   .init({
     resources: {
       en: { translation: commonEn },
+      zh: { translation: commonZh },
       el: { translation: commonEl },
     },
     fallbackLng: 'en',
